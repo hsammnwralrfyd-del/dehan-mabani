@@ -4,7 +4,9 @@ import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
-  base: '/dehan-mabani/',
+  base: process.env.GITHUB_PAGES === 'true'
+    ? '/dehan-mabani/'
+    : '/',
   plugins: [
     react(),
     tailwindcss(),
