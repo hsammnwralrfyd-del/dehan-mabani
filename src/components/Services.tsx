@@ -3,6 +3,8 @@ import { ArrowLeft, Brush, Home, Sparkles } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { ROUTES } from '../lib/constants'
 
+const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`
+
 const services = [
   {
     number: '01',
@@ -10,7 +12,7 @@ const services = [
     subtitle: 'جمال وراحة داخل كل مساحة',
     description:
       'دهانات داخلية للمنازل والغرف والمجالس، مع الاهتمام بتناسق الألوان وجمال التشطيبات والتفاصيل.',
-    image: '/services/interior-painting/1.webp',
+    image: asset('services/interior-painting/1.webp'),
     icon: Brush,
     path: ROUTES.interiorPainting,
   },
@@ -20,7 +22,7 @@ const services = [
     subtitle: 'واجهة أنيقة تلفت الأنظار',
     description:
       'دهانات خارجية للمنازل والواجهات والأسوار، بألوان وتشطيبات متنوعة تناسب شكل المبنى.',
-    image: '/services/exterior-painting/1.webp',
+    image: asset('services/exterior-painting/1.webp'),
     icon: Home,
     path: ROUTES.exteriorPainting,
   },
@@ -30,7 +32,7 @@ const services = [
     subtitle: 'تفاصيل تضيف طابعاً مميزاً',
     description:
       'ديكورات داخلية ولمسات جمالية للجدران والمساحات، مع الاهتمام بتناسق الألوان والتصميم.',
-    image: '/services/decorations/1.webp',
+    image: asset('services/decorations/1.webp'),
     icon: Sparkles,
     path: ROUTES.decorations,
   },
