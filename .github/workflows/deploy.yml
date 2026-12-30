@@ -33,8 +33,17 @@ jobs:
         env:
           GITHUB_PAGES: 'true'
 
-      - name: Configure SPA fallback
-        run: cp dist/index.html dist/404.html
+      - name: Generate service pages
+        run: |
+          mkdir -p dist/interior-painting
+          mkdir -p dist/exterior-painting
+          mkdir -p dist/decorations
+
+          cp dist/index.html dist/interior-painting/index.html
+          cp dist/index.html dist/exterior-painting/index.html
+          cp dist/index.html dist/decorations/index.html
+
+          cp dist/index.html dist/404.html
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
